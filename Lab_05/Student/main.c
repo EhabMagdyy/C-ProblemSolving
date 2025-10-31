@@ -34,7 +34,7 @@ int main(){
     printf("\n============ Enter Student Information ============\n");
     for(uint8_t i = 0; i < numOfStudents; i++){
         printf("Enter Name of Student %hhu: ", i + 1);
-        while(getchar() != '\n'); // Clear buffer
+        while(getchar() != '\n');
         fgets(students[i].name, sizeof(students[i].name), stdin);
 
         size_t len = strlen(students[i].name);
