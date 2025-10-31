@@ -15,7 +15,7 @@ int main(){
     char str2[ARRAY_SIZE] = {'\0'};
     char str3[ARRAY_SIZE] = " Intake-46";
 
-    printf("\n============ strcpy ===============\n");
+    printf("============ strcpy ===============\n");
     printf("> Before strcopy\n");
     printf("Str1: ");
     printString(str1);
@@ -103,6 +103,19 @@ int main(){
     printf("Str3: ");
     printString(str3);
     printf("Str1 contains Str3: %s\n", myStrstr(str1, str3) ? "Yes" : "No");
+
+    printf("\n============ memset ===============\n");
+    char buffer[20];
+    myMemset(buffer, 'E', sizeof(buffer));
+    printf("Buffer after memset: ");
+    printString(buffer);
+
+    printf("\n============ memcmp ===============\n");
+    char buffer1[] = "HelloEhab";
+    char buffer2[] = "HelloEhab";
+    char buffer3[] = "HelloThere";
+    printf("Comparing buffer1 and buffer2: %d\n", Mymemcmp(buffer1, buffer2, sizeof(buffer1)));
+    printf("Comparing buffer1 and buffer3: %d\n", Mymemcmp(buffer1, buffer3, sizeof(buffer1))); 
 
     return 0;
 }

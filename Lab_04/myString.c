@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 void myStrcpy(char* dest, const char* src){
-    size_t index = 0;
+    uint32_t index = 0;
     if(NULL == dest || NULL == src){
         printf("Error! Passing a NULL Pointer.\n");
         return;
@@ -16,7 +16,7 @@ void myStrcpy(char* dest, const char* src){
 }
 
 void myStrncpy(char* dest, const char* src, uint32_t n){
-    size_t index = 0;
+    uint32_t index = 0;
     if(NULL == dest || NULL == src){
         printf("Error! Passing a NULL Pointer.\n");
         return;
@@ -30,7 +30,7 @@ void myStrncpy(char* dest, const char* src, uint32_t n){
 }
 
 int8_t myStrcmp(const char* str1, const char* str2){
-    size_t index = 0;
+    uint32_t index = 0;
     if(NULL == str1 || NULL == str2){
         printf("Error! Passing a NULL Pointer.\n");
         return -2;
@@ -52,7 +52,7 @@ int8_t myStrcmp(const char* str1, const char* str2){
 }
 
 int8_t myStrncmp(const char* str1, const char* str2, uint32_t n){
-    size_t index = 0;
+    uint32_t index = 0;
     if(NULL == str1 || NULL == str2){
         printf("Error! Passing a NULL Pointer.\n");
         return -2;
@@ -76,7 +76,7 @@ int8_t myStrncmp(const char* str1, const char* str2, uint32_t n){
 }
 
 void myStrcat(char* dest, const char* src){
-    size_t destIndex = 0, srcIndex = 0;
+    uint32_t destIndex = 0, srcIndex = 0;
     if(NULL == dest || NULL == src){
         printf("Error! Passing a NULL Pointer.\n");
         return;
@@ -91,7 +91,7 @@ void myStrcat(char* dest, const char* src){
 }
 
 void myStrncat(char* dest, const char* src, uint32_t n){
-    size_t destIndex = 0, srcIndex = 0;
+    uint32_t destIndex = 0, srcIndex = 0;
     if(NULL == dest || NULL == src){
         printf("Error! Passing a NULL Pointer.\n");
         return;
@@ -106,7 +106,7 @@ void myStrncat(char* dest, const char* src, uint32_t n){
 }
 
 uint32_t myStrlen(const char* str){
-    size_t index = 0;
+    uint32_t index = 0;
     if(NULL == str){
         printf("Error! Passing a NULL Pointer.\n");
         return -1;
@@ -122,7 +122,7 @@ const char* myStrchr(const char* str, char ch){
         printf("Error! Passing a NULL Pointer.\n");
         return NULL;
     }
-    for(size_t index = 0; '\0' != str[index]; index++){
+    for(uint32_t index = 0; '\0' != str[index]; index++){
         if(str[index] == ch)
             return &str[index];
     }
@@ -137,8 +137,8 @@ const char* myStrstr(const char* haystack, const char* needle){
     if('\0' == needle[0])
         return haystack;
 
-    for(size_t i = 0; haystack[i] != '\0'; i++){
-        size_t j = 0;
+    for(uint32_t i = 0; haystack[i] != '\0'; i++){
+        uint32_t j = 0;
         while(needle[j] != '\0' && haystack[i + j] == needle[j]){
             j++;
         }
@@ -147,4 +147,34 @@ const char* myStrstr(const char* haystack, const char* needle){
         }
     }
     return NULL;
+}
+
+char* myStrtok(char* str, const char* delimiters){
+    return NULL;
+}
+
+void *myMemset(void *dest, int ch, uint32_t count){
+    unsigned char* ptr = (unsigned char*)dest;
+    unsigned char value = (unsigned char)ch;
+
+    if(NULL == ptr){
+        printf("Error! Passing a NULL Pointer.\n");
+        return NULL;
+    }
+    for(uint32_t index = 0 ; index < count ; index++){
+        ptr[index] = value;
+    }
+    return NULL;
+}
+
+int32_t Mymemcmp(const void* ptr1, const void* ptr2, uint32_t count){
+    const uint8_t* cPtr1 = ptr1;
+    const uint8_t* cPtr2 = ptr2;
+
+    for (uint32_t i = 0; i < count; ++i) {
+        if (cPtr1[i] != cPtr2[i]) {
+            return (int32_t)cPtr1[i] - (int32_t)cPtr2[i];
+        }
+    }
+    return 0;
 }
