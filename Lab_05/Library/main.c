@@ -11,7 +11,7 @@
 typedef enum {
     STATUS_AVAILABLE = 0,
     STATUS_ISSUED
-} BookStatus;
+} BookStatus_t;
 
 typedef enum {
     CAT_SCIENCE = 0,
@@ -20,20 +20,61 @@ typedef enum {
     CAT_LITERATURE,
     CAT_OTHERS,
     CAT_MAX
-} BookCategory;
+} BookCategory_t;
 
 typedef struct {
     char title[MAX_STR_LEN];
     char author[MAX_STR_LEN];
     float32_t price;
-    BookCategory category;
-    BookStatus status;
+    BookCategory_t category;
+    BookStatus_t status;
 } Book_t;
 
 uint8_t AddBook(Book_t* library, uint8_t* bookCount);
 uint8_t SearchBook(Book_t* library, uint8_t bookCount);
-uint8_t ChangeBookStatus(Book_t* library, uint8_t bookCount);
+uint8_t ChangeBookStatus_t(Book_t* library, uint8_t bookCount);
 uint8_t CountBooksCategory(Book_t* library, uint8_t bookCount, uint8_t* categoryCount);
+
+int main() {
+    Book_t library[MAX_BOOKS];
+    uint8_t bookCount = 0;
+    uint8_t categoryCount[CAT_MAX];
+    uint8_t choice;
+
+    while (1) {
+        printf("\n==== Library Menu ====\n");
+        printf("1. Add Book\n");
+        printf("2. Search Book\n");
+        printf("3. Issue/Return Book\n");
+        printf("4. Count Books by Category\n");
+        printf("5. Exit\n");
+        printf("Enter Choice: ");
+
+        while (scanf("%hhu", &choice) != SCANF_ASSIGNED_1 || choice > 5) {
+            printf("Invalid Choice. Enter again: ");
+            while (getchar() != '\n');
+        }
+
+        switch (choice) {
+            case 1: AddBook(library, &bookCount); break;
+            case 2: SearchBook(library, bookCount); break;
+            case 3: ChangeBookStatus_t(library, bookCount); break;
+            case 4:
+                if (CountBooksCategory(library, bookCount, categoryCount) == STD_SUCCESS) {
+                    printf("\nCategory Counts:\n");
+                    printf("Science: %hhu\n", categoryCount[CAT_SCIENCE]);
+                    printf("History: %hhu\n", categoryCount[CAT_HISTORY]);
+                    printf("Tech: %hhu\n", categoryCount[CAT_TECHNOLOGY]);
+                    printf("Literature: %hhu\n", categoryCount[CAT_LITERATURE]);
+                    printf("Others: %hhu\n", categoryCount[CAT_OTHERS]);
+                }
+                break;
+            case 5:
+                printf("Exiting...\n");
+                return 0;
+        }
+    }
+}
 
 uint8_t AddBook(Book_t* library, uint8_t* bookCount) {
     if (NULL == library || NULL == bookCount || (*bookCount) >= MAX_BOOKS) {
@@ -93,7 +134,7 @@ uint8_t SearchBook(Book_t* library, uint8_t bookCount) {
     return STD_ERROR;
 }
 
-uint8_t ChangeBookStatus(Book_t* library, uint8_t bookCount) {
+uint8_t ChangeBookStatus_t(Book_t* library, uint8_t bookCount) {
     if (NULL == library || bookCount == 0) {
         printf("Library Empty\n");
         return STD_ERROR;
@@ -129,45 +170,4 @@ uint8_t CountBooksCategory(Book_t* library, uint8_t bookCount, uint8_t* category
     }
 
     return STD_SUCCESS;
-}
-
-int main() {
-    Book_t library[MAX_BOOKS];
-    uint8_t bookCount = 0;
-    uint8_t categoryCount[CAT_MAX];
-    uint8_t choice;
-
-    while (1) {
-        printf("\n==== Library Menu ====\n");
-        printf("1. Add Book\n");
-        printf("2. Search Book\n");
-        printf("3. Issue/Return Book\n");
-        printf("4. Count Books by Category\n");
-        printf("5. Exit\n");
-        printf("Enter Choice: ");
-
-        while (scanf("%hhu", &choice) != SCANF_ASSIGNED_1 || choice > 5) {
-            printf("Invalid Choice. Enter again: ");
-            while (getchar() != '\n');
-        }
-
-        switch (choice) {
-            case 1: AddBook(library, &bookCount); break;
-            case 2: SearchBook(library, bookCount); break;
-            case 3: ChangeBookStatus(library, bookCount); break;
-            case 4:
-                if (CountBooksCategory(library, bookCount, categoryCount) == STD_SUCCESS) {
-                    printf("\nCategory Counts:\n");
-                    printf("Science: %hhu\n", categoryCount[CAT_SCIENCE]);
-                    printf("History: %hhu\n", categoryCount[CAT_HISTORY]);
-                    printf("Tech: %hhu\n", categoryCount[CAT_TECHNOLOGY]);
-                    printf("Literature: %hhu\n", categoryCount[CAT_LITERATURE]);
-                    printf("Others: %hhu\n", categoryCount[CAT_OTHERS]);
-                }
-                break;
-            case 5:
-                printf("Exiting...\n");
-                return 0;
-        }
-    }
 }
