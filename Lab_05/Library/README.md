@@ -1,6 +1,6 @@
 ##### Library Management System
 
-1. ```bash
+```bash
   ehab@HP:~/Documents/ITI_9Months/C/Labs/ITI-ES/Lab_05$ ./a.out 
   
   ==== Library Menu ====
