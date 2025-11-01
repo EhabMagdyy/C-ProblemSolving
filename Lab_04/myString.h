@@ -9,6 +9,6 @@ void myStrncat(char* dest, const char* src, uint32_t n);
 uint32_t myStrlen(const char* str);
 const char* myStrchr(const char* str, char ch);
 const char* myStrstr(const char* haystack, const char* needle);
-char* myStrtok(char* str, const char* delimiters);
+char* myStrtok(char* str, const char* delim);
 void *myMemset(void *dest, int ch, uint32_t count);
-int32_t Mymemcmp(const void* ptr1, const void* ptr2, uint32_t count);
+int32_t myMemcmp(const void* ptr1, const void* ptr2, uint32_t count);

@@ -149,8 +149,38 @@ const char* myStrstr(const char* haystack, const char* needle){
     return NULL;
 }
 
-char* myStrtok(char* str, const char* delimiters){
-    return NULL;
+#include <stdio.h>
+
+char* myStrtok(char* str, const char* delim)
+{
+    static char* nextToken = NULL;
+    if(str != NULL)
+        nextToken = str; 
+
+    if(nextToken == NULL)
+        return NULL;
+
+    char* tokenStart = nextToken;
+    while(*tokenStart && myStrchr(delim, *tokenStart))
+        tokenStart++;
+
+    if(*tokenStart == '\0'){
+        nextToken = NULL;
+        return NULL; 
+    }
+
+    char* tokenEnd = tokenStart;
+    while(*tokenEnd && !myStrchr(delim, *tokenEnd))
+        tokenEnd++;
+
+    if(*tokenEnd){
+        *tokenEnd = '\0';
+        nextToken = tokenEnd + 1;
+    } else {
+        nextToken = NULL;
+    }
+
+    return tokenStart;
 }
 
 void *myMemset(void *dest, int ch, uint32_t count){
@@ -167,7 +197,7 @@ void *myMemset(void *dest, int ch, uint32_t count){
     return NULL;
 }
 
-int32_t Mymemcmp(const void* ptr1, const void* ptr2, uint32_t count){
+int32_t myMemcmp(const void* ptr1, const void* ptr2, uint32_t count){
     const uint8_t* cPtr1 = ptr1;
     const uint8_t* cPtr2 = ptr2;
 

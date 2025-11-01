@@ -104,6 +104,18 @@ int main(){
     printString(str3);
     printf("Str1 contains Str3: %s\n", myStrstr(str1, str3) ? "Yes" : "No");
 
+    printf("\n============ strtok ===============\n");
+    char str[] = "Hi,Ehab,This,is,C";
+    printf("Original string: ");
+    printString(str);
+    char* token = myStrtok(str, ",");
+
+    printf("Tokens:\n");
+    while(token != NULL){
+        printString(token);
+        token = myStrtok(NULL, ",");
+    }
+
     printf("\n============ memset ===============\n");
     char buffer[20];
     myMemset(buffer, 'E', sizeof(buffer));
@@ -114,8 +126,8 @@ int main(){
     char buffer1[] = "HelloEhab";
     char buffer2[] = "HelloEhab";
     char buffer3[] = "HelloThere";
-    printf("Comparing buffer1 and buffer2: %d\n", Mymemcmp(buffer1, buffer2, sizeof(buffer1)));
-    printf("Comparing buffer1 and buffer3: %d\n", Mymemcmp(buffer1, buffer3, sizeof(buffer1))); 
+    printf("Comparing buffer1 and buffer2: %d\n", myMemcmp(buffer1, buffer2, sizeof(buffer1)));
+    printf("Comparing buffer1 and buffer3: %d\n", myMemcmp(buffer1, buffer3, sizeof(buffer1))); 
 
     return 0;
 }
