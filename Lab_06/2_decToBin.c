@@ -7,8 +7,7 @@ STD_ReturnType DecimalToBinary(uint32_t decimalNumber){
     int8_t index = 0;
 
     while(decimalNumber > 0){
-        binary[index++] = decimalNumber % 2;
-        decimalNumber /= 2;
+        binary[index++] = (decimalNumber >>= 1) & 0x01;
     }
 
     printf("Binary: ");
