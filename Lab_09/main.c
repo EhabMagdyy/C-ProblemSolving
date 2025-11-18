@@ -69,6 +69,10 @@ int main(){
     printf("Display arr2 Status: %d\n", display(&arr2));
     printf("Merge Status: %d\n", merge(&arr, &arr2));
     printf("Display Merged array Status: %d\n", display(&arr));
+    float avgResult;
+    if(printf("Avg Status: %d\n", avg(&arr, &avgResult))){
+        printf("Average Value: %.2f\n", avgResult);
+    }
 
     return 0;
 }

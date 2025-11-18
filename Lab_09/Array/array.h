@@ -40,6 +40,7 @@ Status_t min(Array_t* arr, unsigned int* minValue);
 Status_t shiftRight(Array_t* arr);
 Status_t shiftLeft(Array_t* arr);
 Status_t circularShift(Array_t* arr);
+Status_t avg(Array_t* arr, float* result);
 
 
 #endif // ARRAY_H

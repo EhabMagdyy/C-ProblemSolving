@@ -356,3 +356,23 @@ Status_t shiftLeft(Array_t* arr){
 Status_t circularShift(Array_t* arr){   
     return rotate(arr);
 }
+
+Status_t avg(Array_t* arr, float* result){
+    Status_t status = OK;
+    if(arr == NULL || result == NULL){
+        status = ERR_NULL;
+    }
+    else{
+        if(arr->size == 0){
+            status = ERR_EMPTY;
+        }
+        else{
+            unsigned int total = 0;
+            for(unsigned int idx = 0 ; idx < arr->size ; idx++){
+                total += arr->data[idx];
+            }
+            *result = (float)total / arr->size;
+        }
+    }
+    return status;
+}
