@@ -1,8 +1,6 @@
 #include <iostream>
 #include "00_STD_Types.hpp"
 
-using namespace std;
-
 typedef struct Node{
     int data;
     Node* prev;
@@ -12,7 +10,7 @@ typedef struct Node{
 Node* createNode(int data){
     Node* newNode = new Node;
     if(newNode == nullptr){
-        cout << "Memory allocation failed" << endl;
+        std::cout << "Memory allocation failed" << std::endl;
         return nullptr;
     }
     newNode->data = data;
@@ -24,7 +22,7 @@ Node* createNode(int data){
 STD_ReturnType insertFront(Node** head, int data){
     Node* newNode = createNode(data);
     if(newNode == nullptr){
-        cout << "Memory allocation failed" << endl;
+        std::cout << "Memory allocation failed" << std::endl;
         return STD_NO_SPACE_IN_MEMORY;
     }
     newNode->next = *head;
@@ -43,7 +41,7 @@ STD_ReturnType insertFront(Node** head, int data){
 STD_ReturnType insertEnd(Node** head, int data){
     Node* newNode = createNode(data);
     if(newNode == nullptr){
-        cout << "Memory allocation failed" << endl;
+        std::cout << "Memory allocation failed" << std::endl;
         return STD_NO_SPACE_IN_MEMORY;
     }
 
@@ -146,12 +144,12 @@ STD_ReturnType reverseList(Node** head){
 }
 
 void printList(Node* head){
-    cout << "Double Linked List: ";
+    std::cout << "Double Linked List: ";
     while(head != nullptr){
-        cout << head->data << " ";
+        std::cout << head->data << " ";
         head = head->next;
     }
-    cout << "\n";
+    std::cout << "\n";
 }
 
 int main(){

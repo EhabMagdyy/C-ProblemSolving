@@ -1,8 +1,6 @@
 #include <iostream>
 #include "00_STD_Types.hpp"
 
-using namespace std;
-
 typedef struct Node{
     int data;
     Node* next;
@@ -11,7 +9,7 @@ typedef struct Node{
 Node* createNode(int data){
     Node* newNode = new Node;
     if(newNode == nullptr){
-        cout << "Memory allocation failed" << endl;
+        std::cout << "Memory allocation failed" << std::endl;
         return nullptr;
     }
     newNode->data = data;
@@ -156,19 +154,19 @@ STD_ReturnType reverseList(Node** head){
 
 void printList(Node* head){
     if(head == nullptr){
-        cout << "Circular List is empty\n";
+        std::cout << "Circular List is empty\n";
         return;
     }
 
-    cout << "Circular List: ";
+    std::cout << "Circular List: ";
     Node* temp = head;
 
     do {
-        cout << temp->data << " ";
+        std::cout << temp->data << " ";
         temp = temp->next;
     } while(temp != head);
 
-    cout << "\n";
+    std::cout << "\n";
 }
 
 int main(){
