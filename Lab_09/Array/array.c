@@ -242,6 +242,45 @@ Status_t rotate(Array_t* arr){
     return status;
 }
 
+Status_t rotateK(Array_t* arr, unsigned int k){
+    Status_t status = OK;
+
+    if(arr == NULL){
+        return ERR_NULL;
+    }
+    else if(arr->size == 0){
+        return ERR_EMPTY;
+    }
+    else if(k >= arr->size){
+        return ERR_OUT_OF_BOUNDS;
+    }
+    else{
+        int* temp = (int*)malloc(k * sizeof(int));
+        if(temp == NULL){
+            status = ERR_NOT_FREE_HEAP_SPACE;
+        }
+        else{
+            for(unsigned int i = 0; i < k; i++){
+                temp[i] = arr->data[arr->size - k + i];
+            }
+            for(unsigned int idx = arr->size -1; idx > 0 ; idx--){
+                if((signed int)idx - (signed int)k < 0){
+                    arr->data[idx] = 0;
+                }
+                else{
+                    arr->data[idx] = arr->data[idx - k];
+                }
+            }
+            for(unsigned int i = 0; i < k; i++){
+                arr->data[i] = temp[i];
+            }
+            free(temp);
+        }
+    }
+
+    return status;
+}
+
 Status_t sum(Array_t* arr, unsigned int* result){
     Status_t status = OK;
     if(arr == NULL || result == NULL){
@@ -335,6 +374,31 @@ Status_t shiftRight(Array_t* arr){
     return status;
 }
 
+Status_t shiftRightK(Array_t* arr, unsigned int k){
+    Status_t status = OK;
+    if(arr == NULL){
+        status = ERR_NULL;
+    }
+    else if(arr->size == 0){
+        status = ERR_EMPTY;
+    }
+    else if(k >= arr->size){
+        status = ERR_OUT_OF_BOUNDS;
+    }
+    else{
+        for(unsigned int idx = arr->size -1; idx > 0 ; idx--){
+            if((signed int)idx - (signed int)k < 0){
+                arr->data[idx] = 0;
+            }
+            else{
+                arr->data[idx] = arr->data[idx - k];
+            }
+        }
+        arr->data[0] = 0;
+    }
+    return status;
+}
+
 Status_t shiftLeft(Array_t* arr){
     Status_t status = OK;
     if(arr == NULL){
@@ -349,6 +413,31 @@ Status_t shiftLeft(Array_t* arr){
         }
         arr->data[arr->size - 1] = 0;
         arr->size--;
+    }
+    return status;
+}
+
+Status_t shiftLeftK(Array_t* arr, unsigned int k){
+    Status_t status = OK;
+    if(arr == NULL){
+        status = ERR_NULL;
+    }
+    else if(arr->size == 0){
+        status = ERR_EMPTY;
+    }
+    else if(k >= arr->size){
+        status = ERR_OUT_OF_BOUNDS;
+    }
+    else{
+        for(unsigned int idx = 0 ; idx < arr->size-1 ; idx++){
+            if((signed int)idx + (signed int)k > (signed int)(arr->size -1)){
+                arr->data[idx] = 0;
+            }
+            else{
+                arr->data[idx] = arr->data[idx + k];
+            }
+        }
+        arr->data[arr->size - 1] = 0;
     }
     return status;
 }

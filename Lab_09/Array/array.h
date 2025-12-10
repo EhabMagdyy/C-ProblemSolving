@@ -33,12 +33,15 @@ Status_t getSize(Array_t* arr, unsigned int* size);
 Status_t getCapacity(Array_t* arr, unsigned int* capacity);
 Status_t reverse(Array_t* arr);
 Status_t rotate(Array_t* arr);
+Status_t rotateK(Array_t* arr, unsigned int k);
 Status_t sum(Array_t* arr, unsigned int* result);
 Status_t merge(Array_t* arr, Array_t* arr2);
 Status_t max(Array_t* arr, unsigned int* maxValue);
 Status_t min(Array_t* arr, unsigned int* minValue);
 Status_t shiftRight(Array_t* arr);
+Status_t shiftRightK(Array_t* arr, unsigned int k);
 Status_t shiftLeft(Array_t* arr);
+Status_t shiftLeftK(Array_t* arr, unsigned int k);
 Status_t circularShift(Array_t* arr);
 Status_t avg(Array_t* arr, float* result);
 
