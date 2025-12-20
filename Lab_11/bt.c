@@ -1,0 +1,156 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Node{
+    int data;
+    struct Node *left;
+    struct Node *right;
+} Node_t;
+
+typedef struct Queue{
+    int size;
+    int front;
+    int rear;
+    Node_t **elems;
+} Queue_t;
+
+void createQueue(Queue_t *queue, int size){
+    queue->size = size;
+    queue->front = 0;
+    queue->rear = 0;
+    queue->elems = (Node_t **)malloc(queue->size * sizeof(Node_t *));
+}
+
+void enqueue(Queue_t *queue, Node_t *x){
+    if((queue->rear + 1) % queue->size == queue->front)
+        return;
+    queue->rear = (queue->rear + 1) % queue->size;
+    queue->elems[queue->rear] = x;
+}
+
+Node_t *dequeue(Queue_t *queue){
+    Node_t *x = NULL;
+    if(queue->front == queue->rear)
+        return NULL;
+    queue->front =(queue->front + 1) % queue->size;
+    x = queue->elems[queue->front];
+    return x;
+}
+
+int isEmpty(Queue_t queue){
+    return queue.front == queue.rear;
+}
+
+void insert(Node_t** root, int data){
+    Node_t *t =(Node_t *)malloc(sizeof(Node_t));
+    t->data = data;
+    t->left = NULL;
+    t->right = NULL;
+
+    if(*root == NULL){
+        *root = t;
+        return;
+    }
+
+    Queue_t queue;
+    createQueue(&queue, 100);
+    enqueue(&queue, *root);
+
+    while(!isEmpty(queue)){
+        Node_t *p = dequeue(&queue);
+
+        if(p->left == NULL){
+            p->left = t;
+            return;
+        } 
+        else{
+            enqueue(&queue, p->left);
+        }
+
+        if(p->right == NULL){
+            p->right = t;
+            return;
+        } 
+        else{
+            enqueue(&queue, p->right);
+        }
+    }
+}
+
+void preorder(Node_t *tree){
+    if(tree){
+        printf("%d ", tree->data);
+        preorder(tree->left);
+        preorder(tree->right);
+    }
+}
+
+void inorder(Node_t *tree){
+    if(tree){
+        inorder(tree->left);
+        printf("%d ", tree->data);
+        inorder(tree->right);
+    }
+}
+
+void postorder(Node_t *tree){
+    if(tree){
+        postorder(tree->left);
+        postorder(tree->right);
+        printf("%d ", tree->data);
+    }
+}
+
+void levelOrder(Node_t *root){
+    Queue_t queue;
+    createQueue(&queue, 100);
+    printf("%d ", root->data);
+    enqueue(&queue, root);
+    while(!isEmpty(queue)){
+        root = dequeue(&queue);
+        if(root->left){
+            printf("%d ", root->left->data);
+            enqueue(&queue, root->left);
+        }
+        if(root->right){
+            printf("%d ", root->right->data);
+            enqueue(&queue, root->right);
+        }
+    }
+}
+
+int countNodes(Node_t* root){
+    if(root == NULL){
+        return 0;
+    }
+    return countNodes(root->left) + countNodes(root->right) + 1;
+}
+
+int countLeafNodes(Node_t* root){
+    if(root == NULL){
+        return 0;
+    }
+    if(root->left == NULL && root->right == NULL){
+        return 1;
+    }
+    return countLeafNodes(root->left) + countLeafNodes(root->right);
+}
+
+int main(){
+    Node_t *root = NULL;
+    insert(&root, 10);
+    insert(&root, 20);
+    insert(&root, 5);
+    insert(&root, 30);
+    insert(&root, 2);
+    insert(&root, 50);
+    insert(&root, 4);
+    printf("Preorder: "); preorder(root);
+    printf("\nInorder: "); inorder(root);
+    printf("\nPostorder: "); postorder(root);
+    printf("\nLevelorder: "); levelOrder(root);
+    printf("\nTotal Nodes: %d", countNodes(root));
+    printf("\nLeaf Nodes: %d", countLeafNodes(root));
+    printf("\n");
+    return 0;
+}
