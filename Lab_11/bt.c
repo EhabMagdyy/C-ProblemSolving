@@ -23,24 +23,30 @@ void createQueue(Queue_t *queue, int size){
     queue->elems = (Node_t **)malloc(queue->size * sizeof(Node_t *));
 }
 
+int isFull(Queue_t queue){
+    return (queue.rear + 1) % queue.size == queue.front;
+}
+
+int isEmpty(Queue_t queue){
+    return queue.front == queue.rear;
+}
+
 void enqueue(Queue_t *queue, Node_t *x){
-    if((queue->rear + 1) % queue->size == queue->front)
-        return;  // queue is full
+    if(isFull(*queue)){
+        return;
+    }
     queue->rear = (queue->rear + 1) % queue->size;
     queue->elems[queue->rear] = x;
 }
 
 Node_t *dequeue(Queue_t *queue){
     Node_t *x = NULL;
-    if(queue->front == queue->rear)
-        return NULL;    // queue is empty
-    queue->front =(queue->front + 1) % queue->size;
+    if(isEmpty(*queue)){
+        return NULL;
+    }
+    queue->front = (queue->front + 1) % queue->size;
     x = queue->elems[queue->front];
     return x;
-}
-
-int isEmpty(Queue_t queue){
-    return queue.front == queue.rear;
 }
 
 void insert(Node_t** root, int data){
