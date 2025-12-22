@@ -22,11 +22,11 @@ void createQueue(Queue_t *queue, int size){
     queue->rear = 0;
     queue->elems = (Node_t **)malloc(queue->size * sizeof(Node_t *));
 }
-
+// Queue is Full
 int isFull(Queue_t queue){
     return (queue.rear + 1) % queue.size == queue.front;
 }
-
+// Queue is Empty
 int isEmpty(Queue_t queue){
     return queue.front == queue.rear;
 }
@@ -35,6 +35,7 @@ void enqueue(Queue_t *queue, Node_t *x){
     if(isFull(*queue)){
         return;
     }
+    // Add Node at Rear
     queue->rear = (queue->rear + 1) % queue->size;
     queue->elems[queue->rear] = x;
 }
@@ -44,6 +45,7 @@ Node_t *dequeue(Queue_t *queue){
     if(isEmpty(*queue)){
         return NULL;
     }
+    // Return Front Node
     queue->front = (queue->front + 1) % queue->size;
     x = queue->elems[queue->front];
     return x;
@@ -88,7 +90,7 @@ void insert(Node_t** root, int data){
         }
     }
 }
-
+// Depth First Traversals
 void preorder(Node_t *tree){
     if(tree){
         printf("%d ", tree->data);
@@ -96,7 +98,7 @@ void preorder(Node_t *tree){
         preorder(tree->right);
     }
 }
-
+// Inorder Traversal
 void inorder(Node_t *tree){
     if(tree){
         inorder(tree->left);
@@ -104,7 +106,7 @@ void inorder(Node_t *tree){
         inorder(tree->right);
     }
 }
-
+// Postorder Traversal
 void postorder(Node_t *tree){
     if(tree){
         postorder(tree->left);
@@ -112,7 +114,7 @@ void postorder(Node_t *tree){
         printf("%d ", tree->data);
     }
 }
-
+// Breadth First Traversal
 void levelOrder(Node_t *root){
     Queue_t queue;
     createQueue(&queue, 100);
